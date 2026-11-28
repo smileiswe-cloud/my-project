@@ -1,43 +1,47 @@
-// ===== မေးခွန်းများ (ယာယီ Data) =====
-const quizData = [
-  {
-    question: "ဒီ Power Bank ရဲ့ စွမ်းရည် (Capacity) က ဘယ်လောက်လဲ?",
-    options: ["10000mAh", "20000mAh", "30000mAh", "5000mAh"],
-    answer: 1 // အညွှန်း 1 က "20000mAh" ကို ဆိုလိုတယ် (0 ကနေ စတယ်)
-  },
-  {
-    question: "Power Bank ကို အပြည့်အားသွင်းရန် ဘယ်လောက်ကြာမလဲ?",
-    options: ["၂ နာရီ", "၄ နာရီ", "၆.၉ နာရီ", "၁၀ နာရီ"],
-    answer: 2
-  },
-  {
-    question: "စက်ပစ္စည်း ဘယ်နှစ်လုံးကို တစ်ပြိုင်နက် အားသွင်းနိုင်သလဲ?",
-    options: ["၁ လုံး", "၂ လုံး", "၃ လုံး", "၄ လုံး"],
-    answer: 2
-  },
-  {
-    question: "Low Current Mode ကို ဘယ်လိုဖွင့်ရမလဲ?",
-    options: ["ခလုတ်ကို တစ်ချက်နှိပ်", "ခလုတ်ကို နှစ်ချက်နှိပ်", "ကြိုးကို ဆွဲထုတ်", "အားသွင်းကြိုးကို ပြောင်း"],
-    answer: 1
-  },
-  {
-    question: "ဒီ Power Bank ကို လေယာဉ်ပေါ် ယူသွားလို့ရလား?",
-    options: ["လုံးဝ မရပါ", "လက်ဆွဲအိတ်နဲ့ ရပါတယ်", "အထူးခွင့်ပြုချက် လိုတယ်", "အခြေအနေပေါ်မူတည်တယ်"],
-    answer: 1
-  }
-];
+// ===== Supabase ချိတ်ဆက်မှု =====
+const SUPABASE_URL = 'https://anftjyxivzazgnfgaxeq.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_Slr3b04cW_kRq3w8cjImJg_fSB4MHcL';
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+let quizData = [];
 let currentQuestionIndex = 0;
 let score = 0;
+let currentLessonId = 1; // Default
 
 // ===== Quiz စတင်ခြင်း =====
-function startQuiz() {
+async function startQuiz() {
   document.getElementById('quizStartScreen').style.display = 'none';
-  document.getElementById('quizQuestionScreen').style.display = 'block';
   
+  // URL ကနေ သင်ခန်းစာ ID ယူမယ်
+  const urlParams = new URLSearchParams(window.location.search);
+  currentLessonId = urlParams.get('id') || 1;
+
+  // Database ကနေ မေးခွန်းတွေ ဆွဲထုတ်မယ်
+  const { data: questions, error } = await supabaseClient
+    .from('questions')
+    .select('*')
+    .eq('lesson_id', currentLessonId);
+
+  if (error || questions.length === 0) {
+    alert("ဒီသင်ခန်းစာအတွက် မေးခွန်း မရှိသေးပါ။");
+    window.location.href = `lesson.html?id=${currentLessonId}`;
+    return;
+  }
+
+  // Database က Data ကို ကျွန်တော်တို့ Code နဲ့ ကိုက်ညီအောင် ပြောင်းမယ်
+  quizData = questions.map(q => ({
+    question: q.question_text,
+    options: [q.option_a, q.option_b, q.option_c, q.option_d],
+    // A=0, B=1, C=2, D=3
+    answer: q.correct_answer === 'A' ? 0 : q.correct_answer === 'B' ? 1 : q.correct_answer === 'C' ? 2 : 3
+  }));
+
+  document.getElementById('quizQuestionScreen').style.display = 'block';
   document.getElementById('totalQuestions').innerText = quizData.length;
   document.getElementById('totalQuestionsNum').innerText = quizData.length;
   
+  currentQuestionIndex = 0;
+  score = 0;
   loadQuestion();
 }
 
@@ -48,19 +52,23 @@ function loadQuestion() {
   document.getElementById('questionText').innerText = q.question;
   
   const optionsContainer = document.getElementById('optionsContainer');
-  optionsContainer.innerHTML = ''; // အဟောင်းတွေ ရှင်းမယ်
+  optionsContainer.innerHTML = ''; 
   
   q.options.forEach((option, index) => {
+    // ရွေးချယ်စရာ ကွက်လပ်ဖြစ်နေရင် မပြပါနဲ့
+    if(!option) return; 
+
     const label = document.createElement('label');
     label.className = 'option-label';
+    // A, B, C, D စာလုံးလေးတွေ ပြဖို့
+    const prefix = String.fromCharCode(65 + index); 
     label.innerHTML = `
       <input type="radio" name="quizOption" value="${index}">
-      <span>${option}</span>
+      <span><b>${prefix}.</b> ${option}</span>
     `;
     optionsContainer.appendChild(label);
   });
 
-  // နောက်ဆုံးမေးခွန်းဆိုရင် ခလုတ်စာသား ပြောင်းမယ်
   if (currentQuestionIndex === quizData.length - 1) {
     document.getElementById('nextBtn').innerText = 'အဖြေများ အတည်ပြုမည် ✅';
   } else {
@@ -77,13 +85,11 @@ function nextQuestion() {
     return;
   }
 
-  // အမှတ်တွက်မယ်
   const selectedAnswer = parseInt(selectedOption.value);
   if (selectedAnswer === quizData[currentQuestionIndex].answer) {
     score++;
   }
 
-  // နောက်မေးခွန်းရှိရင် ဆက်သွား၊ မရှိရင် ရလဒ်ပြ
   currentQuestionIndex++;
   if (currentQuestionIndex < quizData.length) {
     loadQuestion();
@@ -105,7 +111,7 @@ function showResult() {
   const resultMsg = document.getElementById('resultMessage');
 
   if (percentage === 100) {
-    resultMsg.innerText = "အရမ်းကောင်းပါတယ်! အကုန်မှန်ပါတယ်။ 🏆";
+    resultMsg.innerText = "အရမ်းကောင်းပါတယ်! အကုန်မှန် ပါတယ်။ 🏆";
   } else if (percentage >= 60) {
     resultMsg.innerText = "ကောင်းပါတယ်! အောင်မြင်ပါတယ်။ 👍";
   } else {

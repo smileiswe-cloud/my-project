@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>သင်ခန်းစာ - Xiaomi Training</title>
   <link rel="stylesheet" href="style.css">
+  <!-- Supabase Library ကို ထည့်ခြင်း -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
@@ -27,7 +29,6 @@
     <div class="lesson-header">
       <h1 id="lessonTitle">သင်ခန်းစာ ခေါင်းစဉ်</h1>
       <div class="lesson-image-container">
-        <!-- ပုံမရှိရင် ဒီနေရာမှာ အကွက်ပြနေမယ် -->
         <img id="lessonImage" src="" alt="Lesson Image" onerror="this.src='https://via.placeholder.com/800x400?text=Lesson+Image'">
       </div>
     </div>
@@ -39,7 +40,7 @@
       
       <h2>💡 အဓိက အချက်များ</h2>
       <ul id="lessonPoints">
-        <!-- JavaScript က ဒီနေရာမှာ အချက်တွေ ထည့်မယ် -->
+        <!-- Database ကနေ လာတဲ့ အချက်တွေကို JS က ဒီနေရာမှာ ထည့်မယ် -->
       </ul>
     </div>
 
@@ -55,7 +56,7 @@
 
     <!-- စာမေးပွဲ ဖြေဆိုရန် ခလုတ် -->
     <div class="quiz-action">
-      <a href="quiz.html?id=1" class="btn-primary" style="display: inline-block; width: 100%; text-align: center;">📝 ဤသင်ခန်းစာအတွက် Quiz ဖြေဆိုရန်</a>
+      <a href="#" class="btn-primary" style="display: inline-block; width: 100%; text-align: center;">📝 ဤသင်ခန်းစာအတွက် Quiz ဖြေဆိုရန်</a>
     </div>
 
   </main>
@@ -65,6 +66,7 @@
     <p>© 2026 Xiaomi Power Bank Training. All rights reserved.</p>
   </footer>
 
+  <!-- Script များ -->
   <script src="lesson.js"></script>
 </body>
 </html>
