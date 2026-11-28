@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Xiaomi Training</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+  <!-- ===== LOGIN CONTAINER ===== -->
+  <div class="login-container">
+    
+    <div class="login-card">
+      <div class="login-header">
+        <h2>🔐 ဝင်ရောက်ရန်</h2>
+        <p>သင့်အကောင့်ထဲသို့ ဝင်ရောက်ပါ</p>
+      </div>
+
+      <form onsubmit="handleLogin(event)">
+        <!-- Email -->
+        <div class="form-group">
+          <label>📧 အီးမေးလ်</label>
+          <input type="email" id="loginEmail" placeholder="example@gmail.com" required>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label>🔒 လျှို့ဝှက်နံပါတ်</label>
+          <input type="password" id="loginPassword" placeholder="********" required>
+        </div>
+
+        <!-- Login Button -->
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px;">
+          ဝင်ရောက်ရန်
+        </button>
+      </form>
+
+      <div class="login-footer">
+        <p>အကောင့်မရှိသေးဘူးလား? <a href="#">အကောင့်ဖွင့်ရန်</a></p>
+        <p style="margin-top: 10px;"><a href="index.html">← ပင်မစာမျက်နှာသို့</a></p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ယာယီ Login စစ်ဆေးခြင်း (Database မရှိသေးလို့)
+    function handleLogin(event) {
+      event.preventDefault(); // Form မလွှတ်အောင် တားမယ်
+
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+
+      // ယာယီ စမ်းသပ်ရန် (Admin ဖြစ်ရင် admin.html ကို ပို့မယ်၊ မဟုတ်ရင် index.html)
+      if (email === 'admin@xiaomi.com' && password === 'admin123') {
+        alert("Admin အဖြစ် အောင်မြင်စွာ ဝင်ရောက်ပါပြီ။");
+        window.location.href = 'admin.html';
+      } else if (email !== '' && password !== '') {
+        alert("သင်တန်းသားအဖြစ် အောင်မြင်စွာ ဝင်ရောက်ပါပြီ။ (Database မချိတ်ရသေးပါ)");
+        window.location.href = 'index.html'; // နောက်ပိုင်း profile ကို ပြောင်းမယ်
+      } else {
+        alert("အီးမေးလ်နဲ့ လျှို့ဝှက်နံပါတ် မှန်ကန်စွာ ထည့်ပါ။");
+      }
+    }
+  </script>
+</body>
+</html>

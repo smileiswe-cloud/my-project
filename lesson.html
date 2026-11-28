@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>သင်ခန်းစာ - Xiaomi Training</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="logo">
+      <a href="index.html" style="text-decoration: none; color: var(--brand); display: flex; align-items: center; gap: 10px;">
+        <img src="images/logo.png" alt="Logo" onerror="this.style.display='none'">
+        <span>Xiaomi Training</span>
+      </a>
+    </div>
+    <nav class="nav">
+      <a href="index.html">← ပင်မစာမျက်နှာ</a>
+    </nav>
+  </header>
+
+  <!-- ===== LESSON CONTENT ===== -->
+  <main class="lesson-detail">
+    <!-- ခေါင်းစဉ်နဲ့ ပုံ -->
+    <div class="lesson-header">
+      <h1 id="lessonTitle">သင်ခန်းစာ ခေါင်းစဉ်</h1>
+      <div class="lesson-image-container">
+        <!-- ပုံမရှိရင် ဒီနေရာမှာ အကွက်ပြနေမယ် -->
+        <img id="lessonImage" src="" alt="Lesson Image" onerror="this.src='https://via.placeholder.com/800x400?text=Lesson+Image'">
+      </div>
+    </div>
+
+    <!-- သင်ခန်းစာ အကြောင်းအရာ (စာသား) -->
+    <div class="lesson-content">
+      <h2>📌 အကျဉ်းချုပ်</h2>
+      <p id="lessonDesc">သင်ခန်းစာ အကြောင်းအရာ ဖော်ပြချက်...</p>
+      
+      <h2>💡 အဓိက အချက်များ</h2>
+      <ul id="lessonPoints">
+        <!-- JavaScript က ဒီနေရာမှာ အချက်တွေ ထည့်မယ် -->
+      </ul>
+    </div>
+
+    <!-- ===== မေးခွန်းမေးတဲ့ Box ===== -->
+    <div class="ask-box">
+      <h3>💬 ဒီသင်ခန်းစာအကြောင်း ထပ်မေးချင်တာ ရှိပါသလား?</h3>
+      <p style="font-size: 14px; color: #666; margin-bottom: 12px;">
+        (မကြာမီ မေးခွန်းပို့လို့ရပါမည်)
+      </p>
+      <textarea id="askInput" placeholder="သင့်မေးခွန်းကို ဒီနေရာမှာ ရိုက်ထည့်ပါ..."></textarea>
+      <button onclick="submitQuestion()">📤 မေးခွန်းပို့ရန်</button>
+    </div>
+
+    <!-- စာမေးပွဲ ဖြေဆိုရန် ခလုတ် -->
+    <div class="quiz-action">
+      <a href="quiz.html?id=1" class="btn-primary" style="display: inline-block; width: 100%; text-align: center;">📝 ဤသင်ခန်းစာအတွက် Quiz ဖြေဆိုရန်</a>
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>© 2026 Xiaomi Power Bank Training. All rights reserved.</p>
+  </footer>
+
+  <script src="lesson.js"></script>
+</body>
+</html>

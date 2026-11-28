@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Xiaomi Training</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="logo">
+      <span>👨‍💼 Admin Panel</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html">ပင်မစာမျက်နှာ</a>
+    </nav>
+  </header>
+
+  <!-- ===== ADMIN DASHBOARD ===== -->
+  <main class="admin-container">
+    
+    <!-- အနှစ်ချုပ် ကိန်းဂဏန်းများ -->
+    <div class="admin-stats">
+      <div class="stat-card">
+        <h3>၁၅</h3>
+        <p>သင်တန်းသား</p>
+      </div>
+      <div class="stat-card">
+        <h3>၈</h3>
+        <p>အောင်မြင်သူ</p>
+      </div>
+      <div class="stat-card">
+        <h3>၁၂</h3>
+        <p>မေးခွန်းများ</p>
+      </div>
+    </div>
+
+    <!-- မေးခွန်းများ စာရင်း -->
+    <div class="admin-section">
+      <h2>💬 သင်တန်းသားများရဲ့ မေးခွန်းများ</h2>
+      <div class="question-list">
+        <!-- ယာယီ မေးခွန်း ၁ -->
+        <div class="question-item">
+          <div class="q-header">
+            <span class="q-user">👤 မောင် (Lesson 1)</span>
+            <span class="q-date">12/01/2026</span>
+          </div>
+          <p>"Power bank ကို ဘယ်လိုအားသွင်းရမလဲခင်ဗျာ?"</p>
+          <button class="btn-small">ဖြေရန်</button>
+        </div>
+
+        <!-- ယာယီ မေးခွန်း ၂ -->
+        <div class="question-item">
+          <div class="q-header">
+            <span class="q-user">👤 မြမြ (Lesson 3)</span>
+            <span class="q-date">12/01/2026</span>
+          </div>
+          <p>"ဘက်ထရီက ၂ နှစ်လောက် ခံပါ့မလား?"</p>
+          <button class="btn-small">ဖြေရန်</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- သင်တန်းသားများရဲ့ အမှတ်စာရင်း (ယာယီ) -->
+    <div class="admin-section">
+      <h2>📊 သင်တန်းသားများ၏ အမှတ်စာရင်း</h2>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>အမည်</th>
+            <th>Lesson 1</th>
+            <th>Lesson 2</th>
+            <th>အခြေအနေ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>မောင်</td>
+            <td>၁၈/၂၀</td>
+            <td>၁၅/၂၀</td>
+            <td><span class="status-pass">အောင်</span></td>
+          </tr>
+          <tr>
+            <td>မြမြ</td>
+            <td>၁၀/၂၀</td>
+            <td>-</td>
+            <td><span class="status-fail">မအောင်</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+</body>
+</html>
